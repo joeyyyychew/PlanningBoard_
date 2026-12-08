@@ -1019,7 +1019,8 @@ function rowDSFromOrder_(order, orderNo, sheet, row) {
     return sheet && row ? dropdownValueOrBlank_(sheet, row, column, value) : String(value || '').trim();
   };
   const variantValue = dropdownValue(14, value_(order, 'N · Variant'));
-  const channelValue = String(value_(order, 'H · Channel / Chanel') || '').trim();
+  const rawChannel = String(value_(order, 'H · Channel / Chanel') || '').trim();
+  const channelValue = /^main front$/i.test(rawChannel) ? 'Main Front 324' : rawChannel;
   if (isCollagenDrinkSheet_(sheet)) {
     return [
       dropdownValue(4, value_(order, 'D · Sales Person') || 'Joey'),
