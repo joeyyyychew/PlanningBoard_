@@ -1020,7 +1020,20 @@ function rowDSFromOrder_(order, orderNo, sheet, row) {
   };
   const variantValue = dropdownValue(14, value_(order, 'N · Variant'));
   const rawChannel = String(value_(order, 'H · Channel / Chanel') || '').trim();
-  const channelValue = /^main front$/i.test(rawChannel) ? 'Main Front 324' : rawChannel;
+  const channelAliases = {
+    'gs 647': ['GS Whatsapp Ads 647', 'GS 647'],
+    'gs whatsapp ads 647': ['GS Whatsapp Ads 647', 'GS 647'],
+    'main front': ['Whatsapp Ads 324', 'Main Front 324', 'Main Front'],
+    'main front 324': ['Whatsapp Ads 324', 'Main Front 324'],
+    'main 968 mc': ['Whatsapp Ads 968', 'Main 968 MC'],
+    'sg 715 mc': ['Whatsapp Ads 715', 'SG 715 MC'],
+    'main live': ['Meta Live', 'Main LIVE']
+  };
+  const options = sheet && row ? dropdownOptionsForCell_(sheet.getRange(row, 8)) : null;
+  const candidates = channelAliases[rawChannel.toLowerCase()] || [rawChannel];
+  const channelValue = options ? (candidates.map(function(candidate) {
+    return options.find(function(option) { return option.toLowerCase() === candidate.toLowerCase(); });
+  }).find(Boolean) || rawChannel) : candidates[0];
   if (isCollagenDrinkSheet_(sheet)) {
     return [
       dropdownValue(4, value_(order, 'D · Sales Person') || 'Joey'),
