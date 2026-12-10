@@ -1229,6 +1229,9 @@
       "GS 647": "GS Whatsapp Ads 647",
       "Live Channel": "Live Channel"
     };
+    const sheetChannelOptions = ["Main AFS", "Whatsapp Ads 324", "Whatsapp Ads 968", "Whatsapp Ads 715", "Whatsapp Ads 997", "Meta Live", "O2O", "GS AFS", "GS Whatsapp Ads 647"];
+    const currentChannelAliases = { "Main Front": "Whatsapp Ads 324", "Main Front 324": "Whatsapp Ads 324", "Main 968 MC": "Whatsapp Ads 968", "SG 715 MC": "Whatsapp Ads 715", "Main LIVE": "Meta Live", "Live Channel": "Meta Live", "GS 647": "GS Whatsapp Ads 647" };
+    function currentSheetChannel(value) { return currentChannelAliases[value] || value || ""; }
     const accountPageMap = {
       fb108701968299986: "Scalestory - 天然胶原蛋白",
       fb1177107122151553: "鳞记 - 天然胶原蛋白",
@@ -2075,9 +2078,12 @@
               ${orderTypeOptions.map(option => `<option value="${option.value}" ${option.value === (data["Order Type"] || "") ? "selected" : ""}>${option.label}</option>`).join("")}
             </select>
           </div>
-          ${isCollagenDrinkOrder(data) ? "" : `<div class="simple-row">
+          ${isCollagenDrinkOrder(data) ? "" : `<div class="simple-row order-preview-select-row">
             <small>Channel</small>
-            <strong>${escapeHtml(data["H · Channel / Chanel"] || "待确认")}</strong>
+            <select class="sheet-channel-select" data-native="true" data-order-index="${index}">
+              <option value="">请选择 Channel</option>
+              ${sheetChannelOptions.map(option => `<option value="${escapeHtml(option)}" ${option === currentSheetChannel(data["H · Channel / Chanel"]) ? "selected" : ""}>${escapeHtml(option)}</option>`).join("")}
+            </select>
           </div>`}
           <div class="simple-row payment-row">
             <small>Payment Method</small>
@@ -2256,6 +2262,10 @@
         return;
       }
       const ordersToWrite = selectedIndexes.map(index => ({ index, data: allOrders[index], entry: entries[index] }));
+      if (ordersToWrite.some(({data}) => !isCollagenDrinkOrder(data) && !sheetChannelOptions.includes(currentSheetChannel(data["H · Channel / Chanel"])))) {
+        showNotice("error", "请选择 Channel", "请在 Confirm Order 为每张订单选择 Google Sheet 中的 Channel。 ");
+        return;
+      }
       const button = document.getElementById("confirmPreviewBtn");
       button.disabled = true;
       button.textContent = ordersToWrite.length > 1 ? `Check Out 1/${ordersToWrite.length}…` : "Check Out…";
@@ -2380,6 +2390,10 @@
       const drafts = readOrderDrafts();
       const items = drafts.flatMap(draft => draftOrderEntries(draft).map(entry => ({ draft, ...entry })))
         .filter(item => selectedDraftOrders.has(draftOrderKey(item.draft.id, item.index)));
+      if (items.some(({data}) => !isCollagenDrinkOrder(data) && !sheetChannelOptions.includes(currentSheetChannel(data["H · Channel / Chanel"])))) {
+        showNotice("error", "请选择 Channel", "请先编辑 Draft Order，选择 Google Sheet 中的 Channel 并保存。");
+        return;
+      }
       if (!items.length) {
         showNotice("error", "没有选择订单", "请先勾选 Draft Order，或使用 Select All。");
         return;
@@ -2751,6 +2765,11 @@
       if (event.target.classList.contains("payment-method-select")) {
         paymentOverrides.set(Number(event.target.dataset.orderIndex), event.target.value);
         render();
+        return;
+      }
+      if (event.target.classList.contains("sheet-channel-select")) {
+        const index = Number(event.target.dataset.orderIndex);
+        fieldOverrides.set(index, { ...(fieldOverrides.get(index) || {}), "H · Channel / Chanel":event.target.value });
         return;
       }
       if (event.target.classList.contains("order-preview-page-select")) {
