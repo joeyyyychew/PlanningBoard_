@@ -2081,7 +2081,7 @@
           ${isCollagenDrinkOrder(data) ? "" : `<div class="simple-row order-preview-select-row">
             <small>Channel</small>
             <select class="sheet-channel-select" data-native="true" data-order-index="${index}">
-              <option value="">请选择 Channel</option>
+              <option value="">留空</option>
               ${sheetChannelOptions.map(option => `<option value="${escapeHtml(option)}" ${option === currentSheetChannel(data["H · Channel / Chanel"]) ? "selected" : ""}>${escapeHtml(option)}</option>`).join("")}
             </select>
           </div>`}
@@ -2262,10 +2262,6 @@
         return;
       }
       const ordersToWrite = selectedIndexes.map(index => ({ index, data: allOrders[index], entry: entries[index] }));
-      if (ordersToWrite.some(({data}) => !isCollagenDrinkOrder(data) && !sheetChannelOptions.includes(currentSheetChannel(data["H · Channel / Chanel"])))) {
-        showNotice("error", "请选择 Channel", "请在 Confirm Order 为每张订单选择 Google Sheet 中的 Channel。 ");
-        return;
-      }
       const button = document.getElementById("confirmPreviewBtn");
       button.disabled = true;
       button.textContent = ordersToWrite.length > 1 ? `Check Out 1/${ordersToWrite.length}…` : "Check Out…";
@@ -2390,10 +2386,6 @@
       const drafts = readOrderDrafts();
       const items = drafts.flatMap(draft => draftOrderEntries(draft).map(entry => ({ draft, ...entry })))
         .filter(item => selectedDraftOrders.has(draftOrderKey(item.draft.id, item.index)));
-      if (items.some(({data}) => !isCollagenDrinkOrder(data) && !sheetChannelOptions.includes(currentSheetChannel(data["H · Channel / Chanel"])))) {
-        showNotice("error", "请选择 Channel", "请先编辑 Draft Order，选择 Google Sheet 中的 Channel 并保存。");
-        return;
-      }
       if (!items.length) {
         showNotice("error", "没有选择订单", "请先勾选 Draft Order，或使用 Select All。");
         return;

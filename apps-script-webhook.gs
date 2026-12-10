@@ -1033,7 +1033,7 @@ function rowDSFromOrder_(order, orderNo, sheet, row) {
   const candidates = channelAliases[rawChannel.toLowerCase()] || [rawChannel];
   const channelValue = options ? (candidates.map(function(candidate) {
     return options.find(function(option) { return option.toLowerCase() === candidate.toLowerCase(); });
-  }).find(Boolean) || rawChannel) : candidates[0];
+  }).find(Boolean) || '') : candidates[0];
   if (isCollagenDrinkSheet_(sheet)) {
     return [
       dropdownValue(4, value_(order, 'D · Sales Person') || 'Joey'),
