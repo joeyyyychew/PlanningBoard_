@@ -20,6 +20,7 @@ const files = [
   "theme-luxe.css",
   "sidebar-unified.css",
   "embedded-frame.css",
+  "mobile-layout.css",
   "date-picker-unified.js",
   "custom-select.js"
 ];

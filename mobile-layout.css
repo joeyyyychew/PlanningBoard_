@@ -1,0 +1,25 @@
+@media (max-width: 760px) {
+  html, body, .embedded-frame body { min-width:0 !important; width:100%; }
+  .shell, .embedded-frame .shell { display:block !important; min-width:0 !important; }
+  .shell > aside { display:none !important; }
+  main, .embedded-frame main { min-width:0 !important; width:100%; padding:20px 14px 36px !important; }
+  .workspace, .grid, .search-card, .editor-grid, .form-grid { grid-template-columns:minmax(0,1fr) !important; }
+  .workspace > *, .grid > *, .simple-row > *, .draft-detail-card > * { min-width:0; }
+  .simple-row { grid-template-columns:82px minmax(0,1fr) !important; gap:8px !important; padding:10px !important; }
+  .product-builder-item { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .collagen-product-builder-item { grid-template-columns:minmax(0,1fr) 64px 38px 32px !important; }
+  .draft-order-head, .confirmed-head { flex-wrap:wrap; }
+  .draft-header-actions, .confirmed-controls { flex-wrap:wrap; justify-content:flex-start; }
+  .draft-detail-card { grid-template-columns:minmax(0,1fr) !important; }
+  .card, .panel { max-width:100%; }
+  .search-field { grid-template-columns:minmax(0,1fr) auto !important; }
+  .result-head, .library-head { flex-wrap:wrap; gap:10px; }
+  .row.library-card, .result { grid-template-columns:minmax(0,1fr) !important; }
+  .row.library-card .link-actions, .result .actions { grid-column:auto !important; justify-content:flex-start; }
+  .form.open { grid-template-columns:minmax(0,1fr) !important; }
+  .form input { grid-column:auto !important; }
+  .pharmacy-title { flex-wrap:wrap; }
+  .detail, .details, .link-url { overflow-wrap:anywhere; }
+  .wide, .editor-grid .wide { grid-column:auto !important; }
+  input, textarea, select { font-size:16px !important; }
+}

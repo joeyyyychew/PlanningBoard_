@@ -59,6 +59,8 @@
   function setActive(target, account, push = true, options = {}) {
     const openAnalysis = Boolean(options.openAnalysis);
     activeTarget = target;
+    const mobileNav = document.getElementById("mobileNav");
+    if (mobileNav) mobileNav.value = target === "analysis-account" ? "analysis-overview" : target;
     activeAccount = account || "";
     document.querySelectorAll(".side-item").forEach(item => item.classList.remove("active"));
     if (target === "analysis-overview") {
@@ -75,6 +77,8 @@
     if (frame.getAttribute("src") !== nextSrc) frame.src = nextSrc;
     if (push) updateUrl(target, account);
   }
+
+  document.getElementById("mobileNav")?.addEventListener("change", event => setActive(event.target.value));
 
   overviewButton.addEventListener("click", () => {
     const isOpen = !channelList.hidden;
