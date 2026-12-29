@@ -2235,6 +2235,7 @@
       const keptPaymentOverrides = remap(paymentOverrides);
       const keptProductOverrides = remap(productOverrides);
       const keptFieldOverrides = remap(fieldOverrides);
+      const keptCollapsed = [...collapsedPreviewOrders].filter(index => newIndexForOld.has(index)).map(index => newIndexForOld.get(index));
       const activePasteBar = pasteTextareas()[0];
       if (activePasteBar) {
         activePasteBar.value = entries.filter((_, index) => keep.has(index)).map(entry => entry.text).join("\n\n");
@@ -2244,7 +2245,7 @@
       paymentOverrides.clear(); keptPaymentOverrides.forEach((value, index) => paymentOverrides.set(index, value));
       productOverrides.clear(); keptProductOverrides.forEach((value, index) => productOverrides.set(index, value));
       fieldOverrides.clear(); keptFieldOverrides.forEach((value, index) => fieldOverrides.set(index, value));
-      collapsedPreviewOrders.clear();
+      collapsedPreviewOrders.clear(); keptCollapsed.forEach(index => collapsedPreviewOrders.add(index));
       selectedPreviewOrders.clear();
       previewSelectionSignature = "";
     }
@@ -2718,7 +2719,6 @@
     pasteBlocks.addEventListener("paste", event => {
       if (!event.target.classList.contains("order-paste")) return;
       setTimeout(() => {
-        collapsedPreviewOrders.clear();
         previewSelectionSignature = "";
         autoResizePasteInput(event.target);
         render();
@@ -2726,7 +2726,6 @@
     });
     pasteBlocks.addEventListener("input", event => {
       if (!event.target.classList.contains("order-paste")) return;
-      collapsedPreviewOrders.clear();
       previewSelectionSignature = "";
       autoResizePasteInput(event.target);
       ensureTrailingPasteBar();
@@ -2881,7 +2880,6 @@
     });
     orderEntryDate.addEventListener("input", render);
     page.addEventListener("change", () => {
-      collapsedPreviewOrders.clear();
       window.customSelectRefresh?.();
       render();
     });
